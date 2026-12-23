@@ -2,9 +2,11 @@
 
 /* Achievements */
 .achievements { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
-.achievements li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--border); }
+.achievements li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--border); }
 .achievements li:first-child { border-top: 0; padding-top: 0; }
 .achievements strong { font-weight: 600; }
+.achievements .meta { display: block; margin: 0; }
+.achievements .link-arrow { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2rem; }
 
 /* Skills */
 .skill-groups { margin: 0; max-width: var(--measure); }

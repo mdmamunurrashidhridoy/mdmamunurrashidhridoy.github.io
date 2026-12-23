@@ -3,7 +3,19 @@
     <header class="section-head"><h2 id="achievements-title">Achievements</h2></header>
     <ul class="achievements">
       {{ range hugo.Data.achievements.items }}
-      <li><strong>{{ .title }}</strong><span class="meta">{{ .term }}</span></li>
+      {{- $url := .url | default "" }}
+      {{- if eq $url "URL PLACEHOLDER" }}{{ $url = "" }}{{ end }}
+      {{- if and $url (not (findRE `^https?://` $url)) }}{{ $url = relURL (strings.TrimPrefix "/" $url) }}{{ end }}
+      <li>
+        <div>
+          <strong>{{ .title }}</strong>
+          {{ with .term }}<span class="meta">{{ . }}</span>{{ end }}
+        </div>
+        {{ if $url }}
+        {{ $label := .link_label | default "View certificate" }}
+        <a class="link-arrow" href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $label }}: {{ .title }} (opens in a new tab)">{{ $label }} {{ partial "icon.html" (dict "name" "arrow-right") }}</a>
+        {{ end }}
+      </li>
       {{ end }}
     </ul>
   </div>

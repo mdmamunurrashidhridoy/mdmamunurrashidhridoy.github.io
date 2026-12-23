@@ -1,5 +1,9 @@
+# url: a full link (https://...) or a file inside static/, e.g. "certificates/deans-award.pdf"
+# link_label: optional link text (default: "View certificate")
 items:
   - title: "Dean's Award"
     term: "Fall 2023"
+    url: "URL PLACEHOLDER"   # link stays hidden until this is replaced
   - title: "AWS Academy Graduate - Cloud Foundations"
     url: "https://www.credly.com/go/m6L2KuUH"
+    link_label: "View badge"
